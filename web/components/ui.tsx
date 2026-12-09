@@ -26,7 +26,7 @@ export function Chip({ active, children, ...props }: { active?: boolean; childre
       type="button"
       aria-pressed={active}
       {...props}
-      className={`micro-transition inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-dashed px-3 py-1 text-sm ${
+      className={`micro-transition inline-flex shrink-0 items-center gap-1.5 h-9 rounded-lg border border-dashed px-3 text-sm ${
         active ? "border-primary text-primary" : "border-border text-muted-foreground hover:border-ring hover:text-foreground"
       } ${props.className ?? ""}`}
     >

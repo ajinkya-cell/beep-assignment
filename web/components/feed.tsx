@@ -115,7 +115,7 @@ export function Feed() {
   return (
     <>
       {/* ---------- controls (sticky under the nav) ---------- */}
-      <div className="sticky top-[60px] z-20 mt-6 border-y border-dashed border-border bg-background/90 px-6 py-3 backdrop-blur-md sm:top-[68px]">
+      <div className="feed-controls mt-6 border-y border-dashed border-border bg-background px-6 py-3">
         <div className="flex gap-2">
           <div role="search" className="relative flex-1">
             <label htmlFor="q" className="sr-only">Search job titles</label>
@@ -156,7 +156,7 @@ export function Feed() {
         </div>
 
         {/* active filters, then suggestions to try */}
-        <div className="-mx-6 mt-3 flex items-center gap-2 overflow-x-auto px-6 [scrollbar-width:none]" aria-label="Active filters and suggestions">
+        <div className="chip-row -mx-6 mt-3 flex items-center gap-2 overflow-x-auto px-6" aria-label="Active filters and suggestions">
           {active.map((a) => (
             <Chip key={a.label} active onClick={() => setFilters(a.clear)} aria-label={`Remove filter ${a.label}`}>
               {a.label} <span aria-hidden className="-mr-1 text-base leading-none">×</span>
@@ -208,7 +208,7 @@ function JobRow({ job, words, fresh, index }: { job: Job; words: string[]; fresh
   const { day, month } = splitDate(job.posted_on);
   return (
     <li className="rise-in" style={{ animationDelay: `${Math.min(index, 10) * 25}ms` }}>
-      <a href={job.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 px-6 py-3.5">
+      <a href={job.url} target="_blank" rel="noopener noreferrer" className="job-row group flex items-center gap-4 px-6 py-3.5">
         {/* date chip: serif day over mono month */}
         <span className="grid w-11 shrink-0 place-items-center rounded-lg border border-dashed border-border py-1.5" aria-hidden>
           <span className="font-serif text-xl italic leading-none">{day}</span>

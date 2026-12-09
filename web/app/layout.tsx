@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Nav } from "@/components/nav";
+import { ProgressiveBlur } from "@/components/progressive-blur";
 import "./globals.css";
 
 const sans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
@@ -31,12 +32,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="font-sans text-foreground antialiased">
         <div className="mx-auto min-h-dvh max-w-3xl border-x border-border bg-background">
           <Nav />
-          <main className="pt-14">{children}</main>
-          <footer className="mt-16 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-border px-6 py-6 font-mono text-xs tracking-wider text-muted-foreground">
+          <main className="site-main">{children}</main>
+          <footer className="site-footer mt-16 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-border px-6 pt-6 font-mono text-xs tracking-wider text-muted-foreground">
             <span>325 fictional posts · Pehla Kadam is made up</span>
             <a href="/api/docs" className="micro-transition hover:text-primary">API docs ↗</a>
           </footer>
         </div>
+        <ProgressiveBlur />
       </body>
     </html>
   );
